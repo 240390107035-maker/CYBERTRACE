@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>CYBERTRACE | New Investigation</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo">
+🛡 CYBER<span>TRACE</span>
+</div>
+
+<div class="user">
+● Security Analyst
+</div>
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<h4>OVERVIEW</h4>
+<a href="/">◉ Dashboard</a>
+
+<h4>INVESTIGATE</h4>
+<a href="/new-case" class="active">＋ New Case</a>
+<a href="/">◇ Incidents</a>
+<a href="/">◇ IOC Intelligence</a>
+<a href="/">◇ Evidence</a>
+<a href="/">◇ Timeline</a>
+
+<h4>REPORTING</h4>
+<a href="/">◇ Reports</a>
+<a href="/">◇ Audit Log</a>
+
+</aside>
+
+<main class="main">
+
+<div class="title">
+
+<h1>New Investigation</h1>
+
+<p>
+Create and analyze a security incident case.
+</p>
+
+</div>
+
+<div class="section">
+
+<form method="POST">
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Case ID</label>
+
+<input
+name="case_id"
+placeholder="INC-2026-001"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Case Title</label>
+
+<input
+name="title"
+placeholder="Suspicious Account Activity"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Incident Type</label>
+
+<select name="incident_type">
+
+<option>Suspicious Login</option>
+<option>Brute Force</option>
+<option>Fraud</option>
+<option>Phishing</option>
+<option>Malware</option>
+<option>Unauthorized Access</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Date & Time</label>
+
+<input
+type="datetime-local"
+name="date_time"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Affected User</label>
+
+<input
+name="user"
+placeholder="employee01">
+
+</div>
+
+<div class="form-group">
+
+<label>Source IP</label>
+
+<input
+name="ip"
+placeholder="10.10.10.25">
+
+</div>
+
+<div class="form-group full">
+
+<label>Incident Description</label>
+
+<textarea
+name="description"
+placeholder="Describe what happened..."
+required></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>Evidence</label>
+
+<input
+name="evidence"
+placeholder="authentication_log.csv">
+
+</div>
+
+<div class="form-group">
+
+<label>IOC</label>
+
+<input
+name="iocs"
+placeholder="IP, domain or file hash">
+
+</div>
+
+<div class="form-group full">
+
+<label>Investigation Findings</label>
+
+<textarea
+name="findings"
+placeholder="Enter investigation findings..."></textarea>
+
+</div>
+
+</div>
+
+<button class="btn" type="submit">
+
+🔍 Analyze & Create Case
+
+</button>
+
+</form>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CYBERTRACE | Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        🛡 CYBER<span>TRACE</span>
+    </div>
+
+    <div class="user">
+        ● Security Analyst
+    </div>
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <h4>OVERVIEW</h4>
+
+    <a href="/" class="active">⌂ Dashboard</a>
+
+    <h4>INVESTIGATE</h4>
+
+    <a href="/new-case">＋ New Investigation</a>
+    <a href="/">◇ Incidents</a>
+    <a href="/">◇ IOC Intelligence</a>
+    <a href="/">◇ Evidence</a>
+    <a href="/">◇ Timeline</a>
+
+    <h4>REPORTING</h4>
+
+    <a href="/">◇ Reports</a>
+    <a href="/">◇ Audit Log</a>
+
+</aside>
+
+<main class="main">
+
+<div class="title">
+
+    <h1>Security Operations Center</h1>
+
+    <p>Monitor, investigate and document security incidents.</p>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <div class="card-label">TOTAL CASES</div>
+        <div class="card-value">{{ total }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">OPEN CASES</div>
+        <div class="card-value">{{ open_cases }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">HIGH RISK</div>
+        <div class="card-value">{{ high }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">CRITICAL</div>
+        <div class="card-value">{{ critical }}</div>
+    </div>
+
+</div>
+
+<div class="section">
+
+<div style="display:flex;justify-content:space-between;align-items:center;">
+
+<h2>Recent Investigations</h2>
+
+<a href="/new-case" class="btn">
+＋ Create Investigation
+</a>
+
+</div>
+
+<br>
+
+<table>
+
+<tr>
+<th>CASE ID</th>
+<th>INCIDENT</th>
+<th>TYPE</th>
+<th>SEVERITY</th>
+<th>RISK</th>
+<th>STATUS</th>
+<th></th>
+</tr>
+
+{% for case in cases %}
+
+<tr>
+
+<td>{{ case.case_id }}</td>
+
+<td>{{ case.title }}</td>
+
+<td>{{ case.incident_type }}</td>
+
+<td>
+<span class="badge {{ case.severity|lower }}">
+{{ case.severity }}
+</span>
+</td>
+
+<td>{{ case.risk_score }}/100</td>
+
+<td>{{ case.status }}</td>
+
+<td>
+<a href="/case/{{ case.case_id }}">View →</a>
+</td>
+
+</tr>
+
+{% else %}
+
+<tr>
+<td colspan="7">No investigation cases yet.</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+
+</html>

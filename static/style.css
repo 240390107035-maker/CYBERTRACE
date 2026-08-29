@@ -1,0 +1,269 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5fafd;
+    color: #263b49;
+}
+
+.header {
+    height: 72px;
+    background: rgba(255,255,255,.92);
+    border-bottom: 1px solid #dcecf3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #477d98;
+}
+
+.logo span {
+    color: #82bdd6;
+}
+
+.user {
+    background: #edf7fb;
+    padding: 9px 15px;
+    border-radius: 20px;
+    color: #62879a;
+    font-size: 13px;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 72px);
+}
+
+.sidebar {
+    width: 235px;
+    background: #eaf5fa;
+    border-right: 1px solid #d7eaf2;
+    padding: 25px 16px;
+}
+
+.sidebar h4 {
+    color: #91aab8;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    margin: 18px 12px 9px;
+}
+
+.sidebar a {
+    display: block;
+    color: #668493;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin: 4px 0;
+    transition: .2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #ffffff;
+    color: #4f9ac0;
+    box-shadow: 0 4px 14px rgba(115,170,195,.12);
+}
+
+.main {
+    flex: 1;
+    padding: 34px;
+    overflow-x: auto;
+}
+
+.title h1 {
+    margin: 0;
+    font-size: 28px;
+    color: #314c5c;
+}
+
+.title p {
+    color: #8299a6;
+    margin-top: 7px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0eef4;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 7px 25px rgba(92,145,165,.08);
+}
+
+.card-label {
+    color: #8ba2ae;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .7px;
+}
+
+.card-value {
+    font-size: 31px;
+    font-weight: 700;
+    color: #477d98;
+    margin-top: 10px;
+}
+
+.section {
+    margin-top: 25px;
+    background: white;
+    border: 1px solid #e0eef4;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 7px 25px rgba(92,145,165,.06);
+}
+
+.section h2 {
+    font-size: 17px;
+    color: #405d6d;
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: #91a6b2;
+    font-size: 11px;
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid #e3eef3;
+}
+
+td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #edf3f6;
+    color: #526b78;
+}
+
+td a {
+    color: #5b9fc1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.critical {
+    background: #fdecef;
+    color: #c76b7b;
+}
+
+.high {
+    background: #fff1e6;
+    color: #c98b55;
+}
+
+.medium {
+    background: #fff8dc;
+    color: #b49a4d;
+}
+
+.low {
+    background: #e8f7f0;
+    color: #65a287;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 9px;
+    background: #91cce3;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 5px 14px rgba(117,183,211,.2);
+}
+
+.btn:hover {
+    background: #79bad4;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    color: #617b89;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    background: #f9fcfd;
+    color: #405866;
+    border: 1px solid #d9eaf1;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #91cce3;
+    box-shadow: 0 0 0 3px #eaf7fc;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+@media (max-width: 950px) {
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .cards,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 20px;
+    }
+}

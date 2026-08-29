@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Case Details - CYBERTRACE</title>
+
+<style>
+
+body {
+    font-family: Arial;
+    background: #f3f4f6;
+    margin: 0;
+}
+
+.header {
+    background: #111827;
+    color: white;
+    padding: 25px 40px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.score {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.report {
+    display: inline-block;
+    padding: 13px 20px;
+    background: #111827;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>🛡 CYBERTRACE</h1>
+
+<p>Investigation Case</p>
+
+</div>
+
+<div class="container">
+
+<div class="box">
+
+<h2>{{ case.case_id }}</h2>
+
+<p><b>Title:</b> {{ case.title }}</p>
+
+<p><b>Incident:</b> {{ case.incident_type }}</p>
+
+<p><b>Date:</b> {{ case.date_time }}</p>
+
+<p><b>Status:</b> {{ case.status }}</p>
+
+<p><b>Analyst:</b> {{ case.analyst }}</p>
+
+</div>
+
+
+<div class="box">
+
+<h2>Risk Assessment</h2>
+
+<p class="score">
+{{ case.risk_score }}/100
+</p>
+
+<p>
+<b>Severity:</b> {{ case.severity }}
+</p>
+
+</div>
+
+
+<div class="box">
+
+<h2>Incident Information</h2>
+
+<p><b>User:</b> {{ case.user }}</p>
+
+<p><b>Source IP:</b> {{ case.ip }}</p>
+
+<p>
+<b>Description:</b><br>
+{{ case.description }}
+</p>
+
+</div>
+
+
+<div class="box">
+
+<h2>Automated Analysis</h2>
+
+<ul>
+
+{% for reason in case.analysis_reasons %}
+
+<li>{{ reason }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+
+<div class="box">
+
+<h2>IOC</h2>
+
+<p>
+{{ case.iocs or "No IOC recorded." }}
+</p>
+
+</div>
+
+
+<div class="box">
+
+<h2>Evidence</h2>
+
+<p>
+{{ case.evidence or "No evidence recorded." }}
+</p>
+
+</div>
+
+
+<div class="box">
+
+<h2>Investigation Findings</h2>
+
+<p>
+{{ case.findings or "No findings recorded." }}
+</p>
+
+</div>
+
+
+<div class="box">
+
+<a class="report"
+href="/report/{{ case.case_id }}">
+
+📄 Generate Investigation PDF
+
+</a>
+
+</div>
+
+
+<a href="/">← Back to Dashboard</a>
+
+</div>
+
+</body>
+
+</html>
